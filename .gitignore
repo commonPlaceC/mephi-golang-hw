@@ -15,6 +15,10 @@ go.work
 go.work.sum
 
 .env
+pgpkeys/private.asc
+rubank
+server
+
 
 .idea/
 .vscode/

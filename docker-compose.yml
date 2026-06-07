@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: rubank-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rubank
+      POSTGRES_PASSWORD: rubank
+      POSTGRES_DB: rubank
+    ports:
+      - "5433:5432"
+    volumes:
+      - rubank_data:/var/lib/postgresql/data
+      - ./dbschema/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rubank -d rubank"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  rubank_data:
